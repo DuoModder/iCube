@@ -860,8 +860,11 @@ struct MenuScreen: View {
       rightShoulder: pad.rightShoulder.isPressed,
       leftTrigger: pad.leftTrigger.isPressed,
       rightTrigger: pad.rightTrigger.isPressed,
-      left: pad.dpad.left.isPressed,
-      right: pad.dpad.right.isPressed
+      // The stick's sideways axis, same as the emulation top bar. A pad whose
+      // D-pad is not a GameController element (the Steam Controller) still moves
+      // left and right, and every other pad's stick does too.
+      left: pad.dpad.left.isPressed || pad.leftThumbstick.xAxis.value < -0.5,
+      right: pad.dpad.right.isPressed || pad.leftThumbstick.xAxis.value > 0.5
     )
   }
 

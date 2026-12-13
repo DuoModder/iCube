@@ -4,6 +4,49 @@ DolphiniOS is a port of the Dolphin Emulator to iOS and iPadOS. For installation
 
 This is the repository for the new DolphiniOS codebase.
 
+## This fork: Steam Controller (2026)
+
+[DuoModder/iCube](https://github.com/DuoModder/iCube) is a fork of
+[Provenance-Emu/iCube](https://github.com/Provenance-Emu/iCube). **All credit for
+iCube goes to the Provenance-Emu team and the Dolphin team.** Their copyright
+notices, licenses, and the credits below are unchanged. This fork only adds
+support for the 2026 Valve Steam Controller as a gamepad.
+
+The driver is the MIT-licensed [SteamControllerKit](Source/iOS/SteamControllerKit)
+package, the same one used by
+[DuoModder/NX2Apple](https://github.com/DuoModder/NX2Apple). It follows SDL 3's
+description of the controller and does not copy GPL-3 code. See
+[SteamControllerKit/CREDITS.md](Source/iOS/SteamControllerKit/CREDITS.md).
+
+### Pairing
+
+1. Turn the controller off.
+2. Hold the right bumper, B, and the Steam button for about ten seconds while turning it on, until the light blinks.
+3. On the iPhone, open Settings → Bluetooth and tap the controller.
+4. Open iCube and allow Bluetooth when asked.
+
+If the controller types letters instead of acting like a gamepad, turn it off and on again next to the phone and leave iCube open.
+
+### Buttons
+
+iCube treats the first Steam Controller like any other controller and assigns it to GameCube Port 1 (or Wii Remote 1 in a Wii game).
+
+| Steam Controller | GameCube | Wii Remote |
+|---|---|---|
+| A / B / X / Y (Xbox layout) | A / B / X / Y | A / B / 1 / 2 |
+| Left stick | Control stick | Nunchuk stick |
+| Right stick | C-stick | |
+| Left trigger | L (analog) | Nunchuk Z |
+| Right trigger | R (analog) | |
+| Right bumper | Z | |
+| Left bumper | | Nunchuk C |
+| D-pad | D-pad | D-pad |
+| Menu (≡ / +) | Start | + |
+| View (−) | | − |
+| Steam button | Opens iCube's pause menu during a game | same |
+
+The left stick also moves through the game list and menus. In a game the D-pad stays separate from the stick, so Resident Evil 4 can walk with the stick and use the D-pad at the same time. Rear grips and the quick-access button are not mapped.
+
 ## Self-hosted game libraries
 
 iCube development builds can browse and import your own GameCube and Wii games
