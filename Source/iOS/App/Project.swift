@@ -445,6 +445,10 @@ let iCube = Target.target(
         .sdk(name: "UniformTypeIdentifiers", type: .framework),
         .sdk(name: "MetalKit", type: .framework),
         .sdk(name: "GameController", type: .framework),
+        // SteamControllerKit talks to the 2026 pad over CoreBluetooth. The usage
+        // string is INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription above.
+        .sdk(name: "CoreBluetooth", type: .framework, condition: .when([.ios])),
+        .package(product: "SteamControllerKit", condition: .when([.ios])),
         // App Intents (LaunchGameIntent etc.) — without an explicit AppIntents.framework
         // dependency, Xcode's appintentsmetadataprocessor skips extraction entirely ("No
         // AppIntents.framework dependency found"), silently leaving Shortcuts/Siri phrases
@@ -487,6 +491,7 @@ let iCube = Target.target(
             "INFOPLIST_KEY_LSSupportsGameMode": "YES",
             "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.entertainment",
             "INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace": "YES",
+            "INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription": "iCube uses Bluetooth to play a Steam Controller as a gamepad.",
             "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "iCube uses your local network to discover DSU controllers, to share your library with nearby devices, and to hand a game off to another device. Transfers between devices are not encrypted.",
             "INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription": "Used to save gameplay clips you record with Instant Replay.",
             "INFOPLIST_KEY_NSSupportsLiveActivities": "YES",
@@ -645,6 +650,7 @@ let iCubeTests = Target.target(
         .package(product: "PVRemoteLibrary"),
         .package(product: "PVHelp"),
         .package(product: "GamepadKit"),
+        .package(product: "SteamControllerKit"),
         .package(product: "PVSlangRuntime"),
         .package(product: "PVLogging"),
         // Cloud safety tests exercise the coordinator with real scanner/index types.
@@ -937,6 +943,9 @@ let project = Project(
         // across a remote package boundary (see PLzmaShim/Package.swift).
         .local(path: "../PLzmaShim"),
         .local(path: "../RarArchive"),
+        // 2026 Steam Controller driver. MIT, vendored from DuoModder/NX2Apple.
+        // iOS only: the package has no tvOS product use, and the app starts it under os(iOS).
+        .local(path: "../SteamControllerKit"),
         // PVSyncRules is declared once above and shared by PVContinuity (WS-4)
         // and PVCloudSync (WS-5); a duplicate .local(path:) fails tuist generate.
         .remote(url: "https://github.com/Provenance-Emu/PVCloudSync.git", requirement: .exact("1.2.0")),

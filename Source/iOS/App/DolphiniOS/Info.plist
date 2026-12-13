@@ -647,6 +647,8 @@
 	<string>iCube reads and writes NFC tags that launch a game from your library.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The microphone stands in for the GameCube Microphone and Wii Speak in games that support them.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>iCube uses Bluetooth to play a Steam Controller as a gamepad.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Headphone motion keeps spatial game audio anchored while you turn your head.</string>
 </dict>
